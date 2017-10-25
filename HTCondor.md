@@ -1,1 +1,13 @@
-Configuring HTCondor
+An HTCondor batch system is configured between the slave nodes. HTCondor is installed and configured on each slave node by elastiq as specified in the `/etc/elastiq.conf` file (for further details see [here](https://github.com/luigipertoldi/gerda-sw-docker/wiki/The-elastiq-daemon)). The configuration files can be found under `/etc/condor`.
+
+### Docker support
+HTCondor provides a universe with Docker support, the `docker` universe, that allows to run jobs on the slave nodes within a Docker container. General instructions on how to write a submit description file for the `docker` universe can be found in the [official documentation](http://research.cs.wisc.edu/htcondor/manual/v8.4/2_12Docker_Universe.html).
+
+A note beside the official manual page: as specified there a docker container is 'read-only' and provides an isolated filesystem in which a job can be executed, therefore any file written inside a container is lost on exit. The official docs suggest to use the two directives `should_transfer_files` and `when_to_transfer_output`. A more efficient alternative, especially when dealing with heavy output files (i.e. Monte Carlo simulations), is to write them directly on an external volume mounted on the container. HTCondor allows the user to specify a volume to be automatically mounted on a container on the slave nodes by setting few more variables, as described [here](http://research.cs.wisc.edu/htcondor/manual/v8.4/3_14Setting_Up.html#SECTION004142000000000000000).
+
+At present the `/common` folder (shared in the network thanks to the nfs-server vm `nfs+docker-server` and mounted during the boot sequence on each slave) is automatically mounted by HTCondor on the container invoked by the submitted job thanks to the lines in `/etc/condor/condor_config.local`:
+```
+DOCKER_VOLUMES = COMMON
+DOCKER_VOLUME_DIR_COMMON = /common:/common
+DOCKER_MOUNT_VOLUMES = COMMON
+```
