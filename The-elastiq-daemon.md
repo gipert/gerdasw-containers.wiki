@@ -9,6 +9,7 @@ Configs for elastiq are stored in the `/etc/elastiq.conf` file:
     ```shell
     $ euca-describe-images -I ${EC2_ACCESS_KEY} -S ${EC2_SECRET_KEY} -U ${EC2_URL} --debug 2>&1 | grep 'imageId\|name' | sed 'N;s/\n/ /'
     ```
+Currently the `gerda-base` image, based on CENTOS7, is used to spawn the slave nodes. 
 * in the `[quota]` section you can set the minimum and maximum number of slave nodes for the cluster
 
 **Remember to apply your changes with `sudo systemctl restart elastiq`**
