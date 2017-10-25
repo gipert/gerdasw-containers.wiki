@@ -2,7 +2,7 @@ On the `nfs+docker-server` instance an nfs server is configured following the pr
 
 The folder then must be mounted automatically during the boot sequence. This can be done for example encoding the following instruction:
 ```shell
-mount -t nfs 10.64.28.50:/path/to/src /path/to/mount/point
+$ mount -t nfs 10.64.28.50:/path/to/src /path/to/mount/point
 ```
 in the [elastiq configuration file](https://github.com/luigipertoldi/gerda-sw-docker/wiki/The-elastiq-daemon).
 
