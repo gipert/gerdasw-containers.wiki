@@ -7,7 +7,7 @@ Configs for elastiq are stored in the `/etc/elastiq.conf` file:
 * `user_data_b64` : post-creation script for the slave vms encoded in a Base64 formatted string. It essentially installs and configures HTCondor and Docker. If you want to edit these informations decode and re-encode the string [here](https://www.base64decode.org).
 * `image-id` : the ID of the image that will be used to spawn the slave nodes. To obtain such ID you need to [access the Cloud through the euca2ools EC2 command line tools](http://www.pd.infn.it/cloud/Users_Guide/html-desktop/#AccessingtheCloudthroughEC2) (for Mac users: use [Homebrew](https://brew.sh/index_it.html) to install the `euca2ools` formula) and then look for the desired ID (`ami-<...>`) with the command
     ```shell
-    euca-describe-images -I ${EC2_ACCESS_KEY} -S ${EC2_SECRET_KEY} -U ${EC2_URL}
+    euca-describe-images -I ${EC2_ACCESS_KEY} -S ${EC2_SECRET_KEY} -U ${EC2_URL} --debug 2>&1 | grep 'imageId\|name' | sed 'N;s/\n/ /'
     ```
 * in the `[quota]` section you can set the minimum and maximum number of slave nodes for the cluster
 
