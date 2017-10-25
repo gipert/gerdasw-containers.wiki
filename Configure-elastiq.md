@@ -1,1 +1,0 @@
-configs for elastiq are stored in `/etc/elastiq.conf`
