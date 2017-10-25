@@ -26,9 +26,9 @@ universe     = docker
 docker_image = 10.64.28.50:5000/gerda-sw
 executable   = MaGe
 arguments    = $(filename)
-log        = /common/log/$Fn(filename).log
-output     = /common/log/$Fn(filename).out
-error      = /common/log/$Fn(filename).err
+log          = /common/log/$Fn(filename).log
+output       = /common/log/$Fn(filename).out
+error        = /common/log/$Fn(filename).err
 
 Queue filename matching files /common/macros/*.mac
 ```
