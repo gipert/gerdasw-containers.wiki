@@ -24,7 +24,7 @@ The images must be tagged with `localhost:5000` at the beginning to let Docker k
 **N.B.** Docker tags are very useful to maintain and specify different versions of the software, use them (and please use the same naming convention in this repository)!
 
 ## Running a container
-Refer to the [README.md](https://github.com/luigipertoldi/gerda-sw-docker) of this repository.
+Refer to the [README.md](https://github.com/luigipertoldi/gerda-sw-docker) of this repository (note: remember to use the `<ip-addr>:<port>/gerda-sw:<tag>` syntax).
  
 ### TODO:
 Make it private!
