@@ -11,3 +11,25 @@ DOCKER_VOLUMES = COMMON
 DOCKER_VOLUME_DIR_COMMON = /common:/common
 DOCKER_MOUNT_VOLUMES = COMMON
 ```
+To add another folder (already present on the slave, see HOW TO SET A NFS FOLDER) to be mounted on the containers you can change the lines above as follows:
+```
+DOCKER_VOLUMES = COMMON <NEW_DIR>
+DOCKER_VOLUME_DIR_COMMON = /common:/common
+DOCKER_VOLUME_DIR_<NEW_DIR> = <src_path>:<dest_path>
+DOCKER_MOUNT_VOLUMES = COMMON <NEW_DIR>
+```
+**Warning:** the config file must be modified on each slave (including those that will be spawned in the future!). To accomplish this you must encode the modifications inside the [elastiq config file](https://github.com/luigipertoldi/gerda-sw-docker/wiki/The-elastiq-daemon)
+
+HTCondor submit file example to run MaGe jobs:
+```
+universe     = docker
+docker_image = 10.64.28.50:5000/gerda-sw
+executable   = MaGe
+arguments    = $(filename)
+log        = /common/log/$Fn(filename).log
+output     = /common/log/$Fn(filename).out
+error      = /common/log/$Fn(filename).err
+
+Queue filename matching files /common/macros/*.mac
+```
+This simple script uses the `gerda-sw` image present in the local Docker hub to run MaGe, the macro file is specified with the `arguments` directive. HTCondor looks for all the files in `/common/macros/` (`/common` is the nfs-mounted folder which is then again mounted on the container) with the `.mac` extension and substitutes their name in the `filename` variable, creating a job for each one of them. It also saves the log files in `/common/log/` using the file name without any extension. Learn how to write more complex submit files in the [official manual pages](http://research.cs.wisc.edu/htcondor/manual/v8.4/2_5Submitting_Job.html).
