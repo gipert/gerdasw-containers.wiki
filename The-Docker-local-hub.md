@@ -29,6 +29,9 @@ The images must be tagged with `localhost:5000` at the beginning to let Docker k
 ```
 to `/etc/docker/daemon.json` (keep care of the JSON syntax) and restarting the docker service with `systemctl`.
 
+## Inspecting the Docker hub
+Visit [`http://10.64.28.50:5000/v2/_catalog`](http://10.64.28.50:5000/v2/_catalog) with your browser to see the available images, then `http://10.64.28.50:5000/v2/<image_name>/tags/list` to list the tags available for a specific image `<image_name>`.
+
 ## Running a container
 Refer to the [README.md](https://github.com/luigipertoldi/gerda-sw-docker) of this repository (note: remember to use the `<ip-addr>:<port>/gerda-sw:<tag>` syntax).
  
