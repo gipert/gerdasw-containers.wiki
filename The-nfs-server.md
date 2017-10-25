@@ -1,0 +1,1 @@
+On the `nfs+docker-server` an nfs server is configured following the procedure described [here](http://www.pd.infn.it/cloud/Users_Guide/html-desktop/#SharingVolume).
