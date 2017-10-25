@@ -1,4 +1,4 @@
-On the `nfs+docker-server` instance an nfs server is configured following the procedure described [here](http://www.pd.infn.it/cloud/Users_Guide/html-desktop/#SharingVolume). A volume called `common-storage` is created through the OpenStack dashboard and attached to the `nfs+docker-server` instance.
+An nfs server is configure on the `nfs+docker-server` instance following the procedure described [here](http://www.pd.infn.it/cloud/Users_Guide/html-desktop/#SharingVolume). A volume called `common-storage` is created through the OpenStack dashboard and attached to the `nfs+docker-server` instance.
 
 The folder then must be mounted automatically during the boot sequence. This can be done for example encoding the following instruction:
 ```shell
