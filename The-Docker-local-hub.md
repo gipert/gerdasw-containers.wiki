@@ -35,7 +35,7 @@ Visit [`http://10.64.28.50:5000/v2/_catalog`](http://10.64.28.50:5000/v2/_catalo
 ## Running a container
 Refer to the [README.md](https://github.com/luigipertoldi/gerda-sw-docker) of this repository (note: remember to use the `<ip-addr>:<port>/gerda-sw:<tag>` syntax).
 
-To display graphics within a container running on a vm you can use the following script [[ref](https://blog.yadutaf.fr/2017/09/10/running-a-graphical-app-in-a-docker-container-on-a-remote-server/)]:
+To display graphics within a container running on a vm you can use the following script [[ref](https://blog.yadutaf.fr/2017/09/10/running-a-graphical-app-in-a-docker-container-on-a-remote-server/)], available on `gerda-master` as `dockerX11 [IMAGE] [ARGS]`:
 ```bash
 #!/bin/bash
 #
@@ -72,7 +72,7 @@ sudo docker run -it --rm \
   -v ${HOME}/.display/socket:/tmp/.X11-unix \
   -v ${HOME}/.display/Xauthority:/root/.Xauthority \
   --hostname ${CONTAINER_HOSTNAME} \
-  $1 $2
+  $@
 
 rm ${HOME}/.display/socket/X${CONTAINER_DISPLAY}
 ```
