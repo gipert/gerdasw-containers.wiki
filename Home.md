@@ -7,7 +7,7 @@ The relevant running instances are:
 + **`i-<vm_id>`:** slave vms controlled by the master node
 
 ### Provide user access to vms
-The ldap server for authentication is already configured in all the instances (and generally in the public images with `Padova` in their name), therefore to enable access for `user` with existing INFN credentials just do:
+The LDAP server for authentication is already configured in all the instances (and generally in the public images with `Padova` in their name), therefore to enable access for `user` with existing INFN credentials just do:
 + Add the following line to `/etc/passwd`:
     ```
     +user:::::/home/user:/bin/bash
