@@ -34,6 +34,48 @@ Visit [`http://10.64.28.50:5000/v2/_catalog`](http://10.64.28.50:5000/v2/_catalo
 
 ## Running a container
 Refer to the [README.md](https://github.com/luigipertoldi/gerda-sw-docker) of this repository (note: remember to use the `<ip-addr>:<port>/gerda-sw:<tag>` syntax).
+
+To display graphics within a container running on a vm you can use the following script [[ref](https://blog.yadutaf.fr/2017/09/10/running-a-graphical-app-in-a-docker-container-on-a-remote-server/)]:
+```bash
+#!/bin/bash
+#
+# bash script to enable x11 forwarding from inside gerda-sw docker containter
+# please call it without sudo!
+#
+if (( $EUID == 0 ))
+  then printf "Please don't run this script as root! You will be prompted for the pw later."
+  exit
+fi
+
+# Prepare target env
+CONTAINER_DISPLAY="0"
+CONTAINER_HOSTNAME=$(echo $1 | cut -d/ -f2)
+
+mkdir -p ${HOME}/.display/socket
+touch ${HOME}/.display/Xauthority
+
+# Get the DISPLAY slot
+DISPLAY_NUMBER=$(echo ${DISPLAY} | cut -d. -f1 | cut -d: -f2)
+
+# Extract current authentication cookie
+AUTH_COOKIE=$(xauth list | grep "^$(hostname)/unix:${DISPLAY_NUMBER} " | awk '{print $3}')
+
+# Create the new X Authority file
+xauth -f ${HOME}/.display/Xauthority add ${CONTAINER_HOSTNAME}/unix:${CONTAINER_DISPLAY} MIT-MAGIC-COOKIE-1 ${AUTH_COOKIE}
+
+# Proxy with the :0 DISPLAY
+socat TCP4:localhost:60${DISPLAY_NUMBER} UNIX-LISTEN:${HOME}/.display/socket/X${CONTAINER_DISPLAY} &
+
+# Launch the container
+sudo docker run -it --rm \
+  -e DISPLAY=:${CONTAINER_DISPLAY} \
+  -v ${HOME}/.display/socket:/tmp/.X11-unix \
+  -v ${HOME}/.display/Xauthority:/root/.Xauthority \
+  --hostname ${CONTAINER_HOSTNAME} \
+  $1 $2
+
+rm ${HOME}/.display/socket/X${CONTAINER_DISPLAY}
+```
  
 ### TODO:
 Make it private! Problem: how to grant access to HTCondor?
