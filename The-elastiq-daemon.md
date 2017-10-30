@@ -15,4 +15,4 @@ Currently the `gerda-base` image, based on CENTOS7, is used to spawn the slave n
 **Remember to apply your changes with `sudo systemctl restart elastiq`**
 
 ### Notes
-**Important: don't poweroff or delete the slave nodes manually** otherwise HTCondor will get really angry! To safely delete the unwanted slave nodes just wait the idle time (if you want to recreate the slave nodes that are always active by default change the `min_vms` line in `/etc/elastiq.conf`, restart the daemon and wait the idle time; then modify again the elastiq config file upon your actual needs).
+**Important: don't poweroff or delete the slave nodes manually** otherwise HTCondor will get really angry! To safely delete the unwanted slave nodes just wait the idle time (if you want to recreate the slave nodes that are always active by default change the `min_vms` line in `/etc/elastiq.conf`, restart the daemon and wait the idle time (maybe change it to a smaller value); then modify again the elastiq config file upon your actual needs).
