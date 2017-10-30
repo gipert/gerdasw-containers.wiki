@@ -47,6 +47,10 @@ if (( $EUID == 0 ))
   exit
 fi
 
+if (( $# == 0 ))
+  then echo "Usage: dockerX11 [IMAGE] [ARGS]"; exit
+fi
+
 # Prepare target env
 CONTAINER_DISPLAY="0"
 CONTAINER_HOSTNAME=$(echo $1 | cut -d/ -f2)
