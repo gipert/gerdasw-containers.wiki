@@ -12,7 +12,7 @@ Configs for elastiq are stored in the `/etc/elastiq.conf` file:
 Currently the `gerda-base` image, based on CENTOS7, is used to spawn the slave nodes. 
 * in the `[quota]` section you can set the minimum and maximum number of slave nodes for the cluster
 
-**Remember to apply your changes with `sudo systemctl restart elastiq`**
+**Remember to apply your changes with `sudo systemctl restart elastiq`.** (N.B. maybe also a `sudo systemctl restart condor`...)
 
 ### Notes
 **Important: don't poweroff or delete the slave nodes manually** otherwise HTCondor will get really angry! To safely delete the unwanted slave nodes just wait the idle time (if you want to recreate the slave nodes that are always active by default change the `min_vms` line in `/etc/elastiq.conf`, restart the daemon and wait the idle time (maybe change it to a smaller value); then modify again the elastiq config file upon your actual needs).
