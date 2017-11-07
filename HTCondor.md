@@ -13,10 +13,10 @@ DOCKER_MOUNT_VOLUMES = COMMON
 ```
 To add another folder (already present on the slave, see [how to add a shared folder](https://github.com/luigipertoldi/gerda-sw-docker/wiki/The-nfs-server)) to be mounted on the containers you can change the lines above as follows:
 ```
-DOCKER_VOLUMES = COMMON <NEW_DIR>
+DOCKER_VOLUMES = COMMON, <NEW_DIR>
 DOCKER_VOLUME_DIR_COMMON = /common:/common
 DOCKER_VOLUME_DIR_<NEW_DIR> = <src_path>:<dest_path>
-DOCKER_MOUNT_VOLUMES = COMMON <NEW_DIR>
+DOCKER_MOUNT_VOLUMES = COMMON, <NEW_DIR>
 ```
 **Warning:** the config file must be modified on each slave (including those that will be spawned in the future!). To accomplish this you must encode the modifications inside the [elastiq config file](https://github.com/luigipertoldi/gerda-sw-docker/wiki/The-elastiq-daemon)
 
