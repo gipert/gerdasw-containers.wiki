@@ -78,7 +78,7 @@ sudo docker run -it --rm \
   --hostname ${CONTAINER_HOSTNAME} \
   $@
 
-rm ${HOME}/.display/socket/X${CONTAINER_DISPLAY}
+rm ${HOME}/.display/socket/X${CONTAINER_DISPLAY} 2> /dev/null
 ```
  
 ### TODO:
