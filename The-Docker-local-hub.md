@@ -26,12 +26,6 @@ The images must be tagged with `localhost:5000` or `10.64.28.50:5000/gerda-sw:<t
 
 **N.B.** Docker tags are very useful to maintain and specify different versions of the software, use them (and please use the same naming convention in this repository)!
 
-**N.B.** Also the storage path for the locally built images is set on the external volume. This is achieved adding the following line:
-```json
-"graph": "/path/to/storage"
-```
-to `/etc/docker/daemon.json` (keep care of the JSON syntax) and restarting the docker service with `systemctl`.
-
 ## Inspecting the Docker hub
 Type
 ```shell
