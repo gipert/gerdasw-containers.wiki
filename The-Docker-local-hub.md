@@ -63,9 +63,10 @@ Here's a complete script:
 id=$(curl -v --silent -H "Accept: application/vnd.docker.distribution.manifest.v2+json" \
           -X GET http://localhost:5000/v2/$1/manifests/$2 2>&1 \
           | grep Docker-Content-Digest | awk '{print ($3)}')
+id=${id%$'\r'}
 
 curl -v --silent -H "Accept: application/vnd.docker.distribution.manifest.v2+json" \
-     -X DELETE http://127.0.0.1:5000/v2/$1/manifests/${id}
+     -X DELETE "http://127.0.0.1:5000/v2/$1/manifests/${id}"
 
 sudo docker exec -it gerda-docker-hub-open bin/registry garbage-collect /etc/docker/registry/config.yml
 ```
