@@ -14,7 +14,7 @@ Let's provide a bit of explanation. The `--restart=on-failure:10` flag will caus
 Finally, you should also let the other instances in the cluster access the `5000` port by editing the security group rules of the nfs-server's security group. Open it e.g. for the "default" security group.
 
 ## Deploying an image on the hub
-The same `nfs+docker-instance` can be used do build and push the images on the hub. The reference Dockerfiles for the images with the GERDA software are stored in this repository. You can build a image with the command:
+The `gerda-master` instance can be used do build and push the images on the hub. The reference Dockerfiles for the images with the GERDA software are stored in this repository. You can build a image with the command:
 ```shell
 $ sudo docker build . -t localhost:5000/gerda-sw:<tag>
 ```
