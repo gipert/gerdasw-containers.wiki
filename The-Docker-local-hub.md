@@ -54,6 +54,10 @@ curl -v --silent -H "Accept: application/vnd.docker.distribution.manifest.v2+jso
 ```shell
 sudo docker exec -it gerda-docker-hub-open bin/registry garbage-collect /etc/docker/registry/config.yml
 ```
+4. Restart the registry container:
+```shell
+sudo docker restart gerda-docker-hub-open
+```
 Here's a complete script:
 ```bash
 #!/bin/bash
@@ -69,6 +73,7 @@ curl -v --silent -H "Accept: application/vnd.docker.distribution.manifest.v2+jso
      -X DELETE "http://127.0.0.1:5000/v2/$1/manifests/${id}"
 
 sudo docker exec -it gerda-docker-hub-open bin/registry garbage-collect /etc/docker/registry/config.yml
+sudo docker restart gerda-docker-hub-open
 ```
 
 ## Running a container
